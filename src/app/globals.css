@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --avlo-cream: #F5F5DC;
+  --avlo-navy: #002366;
+  --avlo-green: #2D5A27;
+  --avlo-black: #1A1A1A;
+  
+  --background: var(--avlo-cream);
+  --foreground: var(--avlo-black);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-avlo-cream: var(--avlo-cream);
+  --color-avlo-navy: var(--avlo-navy);
+  --color-avlo-green: var(--avlo-green);
+  --color-avlo-black: var(--avlo-black);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--avlo-black);
+    --foreground: var(--avlo-cream);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.05em; /* wide-set */
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-panel {
+    background: rgba(26, 26, 26, 0.4);
+    border: 1px solid rgba(245, 245, 220, 0.1);
+  }
+}
